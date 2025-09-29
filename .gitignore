@@ -120,7 +120,6 @@ __pycache__
 .mypy_cache/
 .tox/
 htmlcov/
-.pre-commit-config.yaml
 
 # Build artifacts
 build/
