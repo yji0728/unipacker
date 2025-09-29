@@ -783,7 +783,69 @@ details on this representation)"""
 
 
 def main():
-    Shell()
+    """Main entry point for Un{i}packer with improved argument handling."""
+    parser = argparse.ArgumentParser(
+        description='Un{i}packer - Automatic and platform-independent unpacker for Windows binaries',
+        epilog='For detailed usage instructions, visit: https://github.com/unipacker/unipacker/wiki'
+    )
+    parser.add_argument(
+        'sample', 
+        nargs='?', 
+        help='Path to the packed binary to analyze'
+    )
+    parser.add_argument(
+        '-o', '--output',
+        help='Output directory for unpacked files (default: current directory)'
+    )
+    parser.add_argument(
+        '-v', '--verbose',
+        action='store_true',
+        help='Enable verbose output'
+    )
+    parser.add_argument(
+        '--version',
+        action='version',
+        version=f'Un{{i}}packer {unipacker.__VERSION__}'
+    )
+    parser.add_argument(
+        '-t', '--test',
+        help='Test against transcript(s) in FILE (wildcards OK)'
+    )
+    
+    args = parser.parse_args()
+    
+    try:
+        # Set up logging level based on verbosity
+        if args.verbose:
+            import logging
+            logging.basicConfig(level=logging.DEBUG)
+        
+        shell = Shell()
+        
+        # If a sample is provided, try to load it automatically
+        if args.sample:
+            if not os.path.exists(args.sample):
+                print(f"{Fore.LIGHTRED_EX}Error: File '{args.sample}' not found{Fore.RESET}")
+                return 1
+            
+            print(f"{Fore.LIGHTYELLOW_EX}Loading sample: {args.sample}{Fore.RESET}")
+            shell.onecmd(f'load "{args.sample}"')
+            
+            if args.output:
+                print(f"{Fore.LIGHTYELLOW_EX}Setting output directory: {args.output}{Fore.RESET}")
+                shell.onecmd(f'set output_dir "{args.output}"')
+        
+        return 0
+        
+    except KeyboardInterrupt:
+        print(f"\n{Fore.LIGHTYELLOW_EX}Interrupted by user{Fore.RESET}")
+        return 1
+    except Exception as e:
+        print(f"{Fore.LIGHTRED_EX}Error: {e}{Fore.RESET}")
+        if args.verbose:
+            import traceback
+            traceback.print_exc()
+        return 1
 
 
 if __name__ == '__main__':

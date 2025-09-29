@@ -113,3 +113,23 @@ __pycache__
 /**/unpacked.exe
 /**/.unipacker_brokenimport.exe
 *.egg-info
+
+# Modern Python development
+.pytest_cache/
+.coverage
+.mypy_cache/
+.tox/
+htmlcov/
+.pre-commit-config.yaml
+
+# Build artifacts
+build/
+dist/
+*.whl
+
+# VS Code
+.vscode/
+
+# Development files
+.env
+.env.*

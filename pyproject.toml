@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unipacker"
+dynamic = ["version"]
+description = "Automatic and platform-independent unpacker for Windows binaries based on emulation"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Un{i}packer Team", email = "masrepus97@gmail.com"}
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Information Technology", 
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9", 
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "yara-python",
+    "pefile",
+    "cmd2>=2.0.0,<3.0.0",
+    "unicorn-unipacker==1.0.3b7", 
+    "capstone",
+    "colorama",
+    'pyreadline; platform_system == "Windows"',
+    'gnureadline; platform_system == "Darwin"',
+]
+
+[project.urls]
+Homepage = "https://github.com/unipacker/unipacker"
+Repository = "https://github.com/unipacker/unipacker.git"
+Issues = "https://github.com/unipacker/unipacker/issues"
+Documentation = "https://github.com/unipacker/unipacker/wiki"
+
+[project.scripts]
+unipacker = "unipacker.shell:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov",
+    "black",
+    "isort", 
+    "flake8",
+    "pre-commit",
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "unipacker.__VERSION__"}
+
+[tool.setuptools.packages.find]
+include = ["unipacker*"]
+
+[tool.setuptools.package-data]
+unipacker = ["*", "DLLs/*"]
+
+[tool.black]
+line-length = 120
+target-version = ['py38', 'py39', 'py310', 'py311', 'py312']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 120
+multi_line_output = 3
+known_first_party = ["unipacker"]
+
+[tool.pytest.ini_options]
+testpaths = ["Tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
