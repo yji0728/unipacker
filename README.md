@@ -62,27 +62,93 @@ We are humbled to see some active usage of Un{i}packer for research projects, un
 If you are using Un{i}packer for additional projects and would like them featured in this list, we would love to hear from you!
 
 ## Usage
-### Normal installation
-Install the [YARA](https://github.com/VirusTotal/yara) package for your OS, get Un{i}packer from PyPi and start it using the automatically created command line wrapper:
-```
-pip3 install unipacker
+
+### Quick Start
+Install Un{i}packer and start analyzing packed malware in minutes:
+
+```bash
+# Install YARA (Ubuntu/Debian)
+sudo apt-get install libyara-dev
+
+# Install unipacker
+pip install unipacker
+
+# Run unipacker
 unipacker
 ```
-For detailed instructions on how to use Un{i}packer please refer to the [Wiki](https://github.com/unipacker/unipacker/wiki).
-Additionally, all of the shell commands are documented. To access this information, use the ```help``` command
 
-You can take a quick look at Un{i}packer in action in a (german) [video](https://youtu.be/ee5_JUIEf8Q) by Prof. Chris Dietrich
+For other operating systems, see the [Installation Guide](#installation) below.
 
-### Development mode installation
-Clone the repository, and inside the project root folder activate development mode using ```pip3 install -e .```
+### Basic Example
+```bash
+# Analyze a packed binary
+unipacker /path/to/packed_malware.exe
+
+# For interactive analysis, start the shell
+unipacker
+```
+
+## Installation
+
+### Prerequisites
+Un{i}packer requires YARA to be installed on your system:
+
+**Ubuntu/Debian:**
+```bash
+sudo apt-get update
+sudo apt-get install libyara-dev
+```
+
+**macOS:**
+```bash
+brew install yara
+```
+
+**Windows:**
+Download and install YARA from the [official releases](https://github.com/VirusTotal/yara/releases).
+
+### Normal Installation
+```bash
+pip install unipacker
+```
+
+### Development Installation
+For development or to get the latest features:
+
+```bash
+# Clone the repository
+git clone https://github.com/unipacker/unipacker.git
+cd unipacker
+
+# Install in development mode
+pip install -e .
+
+# Or install with development dependencies
+pip install -e .[dev]
+```
 
 ### Using Docker
-You can also use the provided Dockerfile to run a containerized version of Un{i}packer:
+Run Un{i}packer in a containerized environment:
+
+```bash
+# Run with sample directory mounted
+docker run -it -v ~/malware_samples:/root/unipacker/samples vfsrfs/unipacker
+
+# Access samples in the container via /root/unipacker/samples
 ```
-docker run -it -v ~/local_samples:/root/unipacker/local_samples vfsrfs/unipacker
-```
-Assuming you have a folder called ```local_samples``` in your home directory, this will be mounted inside the container.
-Un{i}packer will thus be able to access those binaries via ```/root/unipacker/local_samples```
+
+### Troubleshooting
+
+**Common Issues:**
+
+1. **YARA not found**: Ensure YARA is properly installed for your system
+2. **Permission errors**: Try installing with `--user` flag: `pip install --user unipacker`
+3. **Python version**: Un{i}packer requires Python 3.8 or newer
+
+**For more help:**
+- Check the [Wiki](https://github.com/unipacker/unipacker/wiki) for detailed documentation
+- Use the built-in help: `unipacker --help`
+- Report issues on [GitHub](https://github.com/unipacker/unipacker/issues)
 
 ### RESTful API
 A 3rd party wrapper created by @rpgeeganage allows to unpack samples by sending a request to a RESTful server: [https://github.com/rpgeeganage/restful4up](https://github.com/rpgeeganage/restful4up)
